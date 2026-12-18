@@ -1,0 +1,34 @@
+Set up Friend Kit on this Mac for me. I am not technical.
+Work in phases. Before each phase, say in one or two plain
+sentences what it does, then wait for my ok. Never ask me
+for a password, code or key in this chat.
+
+Phase 1. Check my Mac.
+Run: sw_vers -productVersion
+Run: uname -m
+Tell me my macOS version and chip in plain words.
+
+Phase 2. Preview. This changes nothing.
+Run this exact command:
+bash <(curl -fsSL https://edgomberg.github.io/kit-proof/go) --plan
+Tell me in plain words what it would do.
+
+Phase 3. Install, only after I say yes.
+Run the same command again, with --yes instead of --plan.
+Show me the OK and FIX lines in plain words. FIX lines
+about Mac settings are fine for now: the setup guide fixes
+them with me later. If anything fails, show me the exact
+error, stop, and help me write a short note to the person
+who gave me the kit.
+
+Phase 4. Hand over.
+Tell me to start a new Claude Code session in the folder
+MyOS in my home folder, then type /myos.
+In the Claude app: Code, then choose the MyOS folder.
+In Terminal: cd ~/MyOS && claude
+From there, /myos guides me through 21 short steps.
+
+If that address does not work: the installer is the file
+install.sh in release v0.2.2 of github.com/edgomberg/kit-proof.
+Download that exact file and run it the same way: --plan
+first, then --yes after I agree.
