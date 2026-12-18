@@ -1,0 +1,19 @@
+#!/bin/bash
+# Friend Kit start script. It downloads one pinned installer, checks its
+# fingerprint, and runs it. Usage: bash <(curl -fsSL https://edgomberg.github.io/kit-proof/go) [--plan|--yes]
+set -eu
+V="v0.2.2"
+URL="https://github.com/edgomberg/kit-proof/releases/download/$V/install.sh"
+SUM="a02cc73866cefc7463d6c1aebac3efc606207bad3c25d6f89a987059026926fb"
+f="$HOME/friend-kit-install.sh"
+echo "Getting the Friend Kit installer ($V)..."
+/usr/bin/curl -fsSL --proto '=https' --tlsv1.2 -o "$f" "$URL" || { echo "Could not download it. Check the internet and try again."; exit 1; }
+got="$(/usr/bin/shasum -a 256 "$f" | awk '{print $1}')"
+if [ "$got" != "$SUM" ]; then
+  rm -f "$f"
+  echo "The download does not match its fingerprint. Nothing was installed."
+  echo "Send this message to the person who gave you the kit."
+  exit 1
+fi
+echo "Fingerprint matches."
+exec bash "$f" "$@"
