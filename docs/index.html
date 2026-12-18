@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friend Kit: start here</title>
+<style>
+  body { font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #1d1d1f; }
+  h1 { font-size: 30px; margin-bottom: 4px; }
+  h2 { font-size: 21px; margin-top: 36px; }
+  .sub { color: #555; margin-top: 0; }
+  .box { background: #f5f5f7; border-radius: 12px; padding: 16px; margin: 12px 0; }
+  code, pre { font: 15px/1.45 ui-monospace, Menlo, monospace; }
+  pre { white-space: pre-wrap; word-break: break-all; margin: 0 0 12px; }
+  button { font: 600 17px -apple-system, sans-serif; background: #0071e3; color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; cursor: pointer; }
+  button.done { background: #1a7f37; }
+  ol li { margin-bottom: 8px; }
+  .small { color: #555; font-size: 15px; }
+</style>
+</head>
+<body>
+<h1>Your AI assistant: start here</h1>
+<p class="sub">Three short sittings. It drafts, it never sends, pays or deletes anything.</p>
+
+<h2>Way 1: the Claude app (no typing in Terminal)</h2>
+<ol>
+  <li>Open the Claude app. Click <b>Code</b> at the top. Choose your home folder.</li>
+  <li>Press this button, then paste into Claude Code and press Enter.</li>
+</ol>
+<div class="box">
+  <button data-copy="prompt">Copy the setup prompt</button>
+  <pre id="prompt" class="small">Loading...</pre>
+</div>
+<p>Claude walks you through four short phases and asks before each one.</p>
+
+<h2>Way 2: Terminal</h2>
+<ol>
+  <li>Open Terminal: press Cmd+Space, type <b>Terminal</b>, press Enter.</li>
+  <li>Press this button, paste into Terminal, press Enter.</li>
+</ol>
+<div class="box">
+  <button data-copy="cmd">Copy the install line</button>
+  <pre id="cmd">bash &lt;(curl -fsSL https://edgomberg.github.io/kit-proof/go)</pre>
+</div>
+<ol start="3">
+  <li>When it says it is done, type: <code>cd ~/MyOS &amp;&amp; claude</code></li>
+  <li>Sign in when it asks. Then type: <code>/myos</code></li>
+</ol>
+
+<h2>If something goes wrong</h2>
+<p>Take a screenshot and send it to the person who gave you this. Nothing on your Mac is changed until you say yes.</p>
+<p class="small">Friend Kit 0.2.2. The start script checks the installer's fingerprint before it runs it, and the installer checks the kit's fingerprint too.</p>
+
+<script>
+fetch('prompt.txt').then(r => r.text()).then(t => { document.getElementById('prompt').textContent = t; });
+document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const text = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(text); } catch (e) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy');
+  }
+  const old = b.textContent; b.textContent = 'Copied. Now paste it.'; b.classList.add('done');
+  setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 4000);
+}));
+</script>
+</body>
+</html>
