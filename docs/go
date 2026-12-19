@@ -2,9 +2,9 @@
 # Friend Kit start script. It downloads one pinned installer, checks its
 # fingerprint, and runs it. Usage: bash <(curl -fsSL https://edgomberg.github.io/kit-proof/go) [--plan|--yes]
 set -eu
-V="v0.2.3"
+V="v0.2.4"
 URL="https://github.com/edgomberg/kit-proof/releases/download/$V/install.sh"
-SUM="2c01b830dcd4c3a1c3691f0b90969dd0ed75da9d50885bf4d8894fa6548885ad"
+SUM="f7c88c9f9c43d95da190f1c077d39204571f7553b5ff10fdb13a68fb17fd4fd2"
 f="$HOME/friend-kit-install.sh"
 echo "Getting the Friend Kit installer ($V)..."
 /usr/bin/curl -fsSL --proto '=https' --tlsv1.2 -o "$f" "$URL" || { echo "Could not download it. Check the internet and try again."; exit 1; }
