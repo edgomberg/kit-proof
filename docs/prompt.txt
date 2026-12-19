@@ -20,16 +20,22 @@ Show me the OK and FIX lines in plain words.
 How to read the result:
 - INSTALLED or DONE: it worked. FIX lines about Mac settings
   (disk lock, firewall, updates) are not errors. The setup
-  guide fixes them with me later. Go on to Phase 4.
+  guide fixes them with me later. Go on to Phase 4, and
+  ignore the "Next" lines the installer prints: Phase 4
+  replaces them. The "steps passed" number counts automatic
+  checks. The setup guide itself has 21 steps.
+- "Cannot reach claude.ai": the install still worked. Tell
+  me to check my internet before Phase 4.
 - STOPPED, NOT DONE, or a download error: show me the exact
   line, stop, and help me write a short note to the person
   who gave me the kit.
 - "You already have your own MyOS folder": explain choices
   A and B in plain words and ask me which one.
-  If I pick A: help me rename my folder, then run the same
-  command with --yes again.
-  If I pick B: run the same command with
-  --yes --share-my-folder at the end.
+  If I pick A: ask me for a new name for my folder, rename
+  it for me, then run the same command with --yes.
+  If I pick B: run the command once, with
+  --yes --share-my-folder at the end (not plain --yes).
+  Then show me that my own files are still there.
 - "Claude Code is not found in this window": that is fine
   here, because I am already inside Claude. Go on.
 
