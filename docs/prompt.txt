@@ -20,6 +20,8 @@ about Mac settings are fine for now: the setup guide fixes
 them with me later. If anything fails, show me the exact
 error, stop, and help me write a short note to the person
 who gave me the kit.
+If it says I already have my own MyOS folder, explain its
+two choices (A and B) in plain words and ask me which one.
 
 Phase 4. Hand over.
 Tell me to start a new Claude Code session in the folder
@@ -29,6 +31,6 @@ In Terminal: cd ~/MyOS && claude
 From there, /myos guides me through 21 short steps.
 
 If that address does not work: the installer is the file
-install.sh in release v0.2.2 of github.com/edgomberg/kit-proof.
+install.sh in release v0.2.3 of github.com/edgomberg/kit-proof.
 Download that exact file and run it the same way: --plan
 first, then --yes after I agree.
