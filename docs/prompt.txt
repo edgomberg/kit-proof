@@ -15,22 +15,33 @@ Tell me in plain words what it would do.
 
 Phase 3. Install, only after I say yes.
 Run the same command again, with --yes instead of --plan.
-Show me the OK and FIX lines in plain words. FIX lines
-about Mac settings are fine for now: the setup guide fixes
-them with me later. If anything fails, show me the exact
-error, stop, and help me write a short note to the person
-who gave me the kit.
-If it says I already have my own MyOS folder, explain its
-two choices (A and B) in plain words and ask me which one.
+Show me the OK and FIX lines in plain words.
+
+How to read the result:
+- INSTALLED or DONE: it worked. FIX lines about Mac settings
+  (disk lock, firewall, updates) are not errors. The setup
+  guide fixes them with me later. Go on to Phase 4.
+- STOPPED, NOT DONE, or a download error: show me the exact
+  line, stop, and help me write a short note to the person
+  who gave me the kit.
+- "You already have your own MyOS folder": explain choices
+  A and B in plain words and ask me which one.
+  If I pick A: help me rename my folder, then run the same
+  command with --yes again.
+  If I pick B: run the same command with
+  --yes --share-my-folder at the end.
+- "Claude Code is not found in this window": that is fine
+  here, because I am already inside Claude. Go on.
 
 Phase 4. Hand over.
 Tell me to start a new Claude Code session in the folder
-MyOS in my home folder, then type /myos.
-In the Claude app: Code, then choose the MyOS folder.
-In Terminal: cd ~/MyOS && claude
+called MyOS inside my home folder, then type /myos.
+In the Claude app: click Code, start a new session, and
+choose the MyOS folder.
+Only if I do not have the Claude app: open Terminal and
+paste: cd ~/MyOS && claude
 From there, /myos guides me through 21 short steps.
 
-If that address does not work: the installer is the file
-install.sh in release v0.2.3 of github.com/edgomberg/kit-proof.
-Download that exact file and run it the same way: --plan
-first, then --yes after I agree.
+If the address in Phase 2 does not open: stop and tell me
+to ask the person who gave me the kit. Do not download or
+run anything from another address.
