@@ -2,10 +2,12 @@
 # Friend Kit start script. It downloads one pinned installer, checks its
 # fingerprint, and runs it. Usage: bash <(curl -fsSL https://edgomberg.github.io/kit-proof/go) [--plan|--yes]
 set -eu
-V="v0.2.4"
+V="v0.3.0"
 URL="https://github.com/edgomberg/kit-proof/releases/download/$V/install.sh"
-SUM="f7c88c9f9c43d95da190f1c077d39204571f7553b5ff10fdb13a68fb17fd4fd2"
-f="$HOME/friend-kit-install.sh"
+SUM="603d949e7eb8a694354de5ed2a5cdce1e278efdfa48a988e1c2fb3176cdacd59"
+d="$(mktemp -d "${TMPDIR:-/tmp}/friend-kit.XXXXXX")" || { echo "Could not make a temporary folder."; exit 1; }
+trap 'rm -rf "$d"' EXIT
+f="$d/install.sh"
 echo "Getting the Friend Kit installer ($V)..."
 /usr/bin/curl -fsSL --proto '=https' --tlsv1.2 -o "$f" "$URL" || { echo "Could not download it. Check the internet and try again."; exit 1; }
 got="$(/usr/bin/shasum -a 256 "$f" | awk '{print $1}')"
@@ -16,4 +18,4 @@ if [ "$got" != "$SUM" ]; then
   exit 1
 fi
 echo "Fingerprint matches."
-exec bash "$f" "$@"
+bash "$f" "$@"
