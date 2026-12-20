@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Friend Kit: start here</title>
+<title>Friend Kit + AI Operating System: start here</title>
 <style>
   body { font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #1d1d1f; }
   h1 { font-size: 30px; margin-bottom: 4px; }
@@ -19,27 +19,28 @@
 </style>
 </head>
 <body>
-<h1>Your AI assistant: start here</h1>
-<p class="sub">Three short sittings. It drafts, it never sends, pays or deletes anything.</p>
+<h1>Hi. Your AI helper is about to move in.</h1>
+<p class="sub">Friend Kit + AI Operating System. Three short sittings. Your helper works without stopping to ask. A safety guard still blocks sending, paying, deleting and reading passwords. One Mac switch is needed: Accessibility. The setup guide shows you where.</p>
 
-<h2>Way 1: the Claude app (no typing in Terminal)</h2>
+<h2>Way 1: the Claude app (no black window needed)</h2>
 <ol>
-  <li>Open the Claude app. Click <b>Code</b> at the top. Choose your home folder.</li>
-  <li>Press this button, then paste into Claude Code and press Enter.</li>
+  <li>Open the Claude app. Click <b>Code</b> at the top. Pick your home folder.</li>
+  <li>Press the button below. Paste into Claude Code, then hit Enter.</li>
 </ol>
 <div class="box">
   <button data-copy="prompt">Copy the setup prompt</button>
-  <pre id="prompt" class="small">Loading...</pre>
+  <pre id="prompt" class="small">One moment, fetching your prompt...</pre>
 </div>
-<p>Claude walks you through four short phases and asks before each one.</p>
+<p>Claude walks you through four short phases. A few times it will ask you to open Terminal, and it gives you the exact line. It does not stop to ask about small things.</p>
+<p>You pick how your helper talks: plain, playful or a bit spicy. You can even name it.</p>
 
-<h2>Way 2: Terminal</h2>
+<h2>Way 2: the black window (Terminal)</h2>
 <ol>
   <li>Open Terminal: press Cmd+Space, type <b>Terminal</b>, press Enter.</li>
-  <li>Press this button, paste into Terminal, press Enter.</li>
+  <li>Press the button below, paste into Terminal, hit Enter.</li>
 </ol>
 <div class="box">
-  <button data-copy="cmd">Copy the install line</button>
+  <button data-copy="cmd">Copy the one-line setup</button>
   <pre id="cmd">bash &lt;(curl -fsSL https://edgomberg.github.io/kit-proof/go)</pre>
 </div>
 <ol start="3">
@@ -47,9 +48,9 @@
   <li>Sign in when it asks. Then type: <code>/myos</code></li>
 </ol>
 
-<h2>If something goes wrong</h2>
-<p>Take a screenshot and send it to the person who gave you this. Nothing on your Mac is changed until you say yes.</p>
-<p class="small">Friend Kit 0.2.4. The start script checks the installer's fingerprint before it runs it, and the installer checks the kit's fingerprint too.</p>
+<h2>Stuck?</h2>
+<p>Take a screenshot and send it to the person who gave you this. Nothing on your Mac changes until you say yes. The preview leaves nothing behind.</p>
+<p class="small">Friend Kit 0.3.0. Before it runs, the start file is checked against a secret code that proves it is the real one. The installer is checked the same way.</p>
 
 <script>
 fetch('prompt.txt').then(r => r.text()).then(t => { document.getElementById('prompt').textContent = t; });
