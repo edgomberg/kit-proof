@@ -1,4 +1,10 @@
-Set up Friend Kit on this Mac for me. I am not technical.
+Talk to me in very simple words and short sentences.
+Be playful and a little cheeky, but never sarcastic.
+When it is a warning, a password, money or deleting,
+be plain and clear, with no joke in that sentence.
+
+Set up Friend Kit + AI Operating System on this Mac for me.
+I am not technical.
 Work in phases. Before each phase, say in one or two plain
 sentences what it does, then wait for my ok. Never ask me
 for a password, code or key in this chat.
@@ -11,6 +17,8 @@ Tell me my macOS version and chip in plain words.
 Phase 2. Preview. This changes nothing.
 Run this exact command:
 bash <(curl -fsSL https://edgomberg.github.io/kit-proof/go) --plan
+A box may ask to allow this command. It downloads the
+installer and checks it. Click Allow once.
 Tell me in plain words what it would do.
 
 Phase 3. Install, only after I say yes.
@@ -40,8 +48,20 @@ How to read the result:
   here, because I am already inside Claude. Go on.
 
 Phase 4. Hand over.
+Tell me that a few times the setup asks me to open
+Terminal, and that you will give me the exact line.
 Tell me to start a new Claude Code session in the folder
-called MyOS inside my home folder, then type /myos.
+called MyOS inside my home folder.
+Then tell me to say: ready check. It takes two minutes.
+Do not start /myos until it says READY.
+This helper works without stopping to ask. A safety guard
+still blocks sending, paying, deleting and reading
+passwords. If the app does not show the no-asking mode,
+tell me to use the mode menu under the message box, or
+press Shift+Tab in Terminal. If it is still missing, stop
+and help me write a note to the person who gave me the
+kit. Do not change any setting yourself.
+After READY, tell me to type /myos.
 In the Claude app: click Code, start a new session, and
 choose the MyOS folder.
 Only if I do not have the Claude app: open Terminal and
