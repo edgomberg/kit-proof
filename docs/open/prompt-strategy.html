@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt strategy - Friend Kit docs</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><nav aria-label="Pages"><a class="brand" href="index.html">Friend Kit docs</a><p class="ver">Version 0.3.2</p><ul><li><a href="index.html">Home</a></li><li><a href="start-here.html">Start here</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="readme.html">What it is</a></li><li><a href="step-classes.html">Step classes</a></li><li><a href="guard.html">The guard</a></li><li><a href="mode-check.html">Mode check</a></li><li><a href="check-in-notes.html">Check-in notes</a></li><li><a href="update.html">Update route</a></li><li><a href="other-installers.html">Other installers</a></li><li><a href="modules.html">Modules</a></li><li><a href="voice.html">The AI voice</a></li><li><a href="prompt-strategy.html" aria-current="page">Prompt strategy</a></li><li><a href="build-phases.html">Build and release</a></li><li><a href="build-in-open.html">Build in the open</a></li><li><a href="llms.txt">llms.txt (for agents)</a></li></ul></nav><main id="main"><p class="kicker">Documentation</p><h1>Prompt strategy</h1>
+<h2 id="phased-prompts">Phased prompts</h2>
+<p>One big prompt is fragile. The kit uses a short start prompt, then <code>/myos</code>, which runs one step at a time. Each step says how long it takes, what done looks like, and what happens on "no". It asks one question and waits.</p>
+<h2 id="gates">Gates</h2>
+<p>A step is done only when <code>gate.pl</code> says so. The gate runs real checks and shows the result. The model cannot mark its own work done. A step opens only when every earlier step is done or parked. Failures stop the run and show the exact message.</p>
+<h2 id="safety-in-the-prompt-and-out-of-it">Safety in the prompt and out of it</h2>
+<p>Rules in text can be argued with, so the guard hooks block risky actions in code. Secrets go through a hidden pop-up, never chat. Anything sent, paid or deleted needs a clear yes.</p>
+<h2 id="voice">Voice</h2>
+<p>All text follows one voice guide with three levels. The line that carries a warning has no joke.</p>
+<h2 id="check-in-notes">Check-in notes</h2>
+<p>At steps 6, 13 and 20, and on "I'm stuck", the kit builds a short note. It runs through a privacy guard and is shown in full. If the friend says yes, <code>send-note.sh</code> prepares an unsent email, or copies the note to the clipboard. The friend presses Send. The kit never sends it.</p>
+<h2 id="never-stall">Never stall</h2>
+<p>A guard block must not stop a sitting. The helper says what was blocked in one line, does not try another way round, goes on, and puts the block in the check-in note.</p>
+<h2 id="step-classes">Step classes</h2>
+<p>Each step is auto, one click or you. The helper runs auto steps alone and stops at the first step that is not auto. See <a href="step-classes.html">STEP-CLASSES.md</a>.</p>
+<h2 id="learning">Learning</h2>
+<p>Stalls from real runs feed back into the kit as changes or logged issues with checks that can fail. A stall is not closed until it is one of those.</p>
+<footer class="pn"><a href="voice.html">&larr; The AI voice</a><a href="build-phases.html">Build and release &rarr;</a></footer></main></div></body></html>
