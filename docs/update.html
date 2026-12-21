@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update Friend Kit: already installed</title>
+<style>
+  body { font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #1d1d1f; }
+  h1 { font-size: 30px; margin-bottom: 4px; }
+  h2 { font-size: 21px; margin-top: 36px; }
+  .sub { color: #555; margin-top: 0; }
+  .box { background: #f5f5f7; border-radius: 12px; padding: 16px; margin: 12px 0; }
+  pre { font: 14px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; margin: 0; }
+  button { font: 600 17px -apple-system, sans-serif; background: #0071e3; color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; cursor: pointer; }
+  button.done { background: #1a7f37; }
+  ol li { margin-bottom: 8px; }
+  .small { color: #555; font-size: 15px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; margin: 20px auto; padding: 0 16px; }
+    h1 { font-size: 26px; }
+    button { width: 100%; padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+<h1>Already installed? Update Friend Kit here.</h1>
+<p class="sub">For people who set up Friend Kit before and got stuck after a few steps.</p>
+
+<h2>What it does, in plain words</h2>
+<ol>
+  <li>Step 1 updates the kit with one line in Terminal. Your files and finished steps stay where they are.</li>
+  <li>Step 2 is three clicks in the Claude app. They turn on a setting that lets Claude carry on without asking about every step.</li>
+  <li>Step 3 is one paste. Then Claude carries on by itself. It never deletes anything.</li>
+</ol>
+
+<h2>Step 1. Update</h2>
+<ol>
+  <li>Open Terminal: press Cmd+Space, type <b>Terminal</b>, press Enter.</li>
+  <li>Press the Copy button below. Click in Terminal, paste with Cmd+V, then press Enter.</li>
+  <li>Wait. When the last lines include one that says <b>INSTALLED</b>, go to Step 2.</li>
+</ol>
+<div class="box">
+  <button data-copy="update-cmd">Copy the update line</button>
+  <pre id="update-cmd">bash &lt;(curl -fsSL https://edgomberg.github.io/kit-proof/go) --yes</pre>
+</div>
+<p class="small">If the last line says NOT DONE, or the update stops with a message, send that message to the person who sent you this page.</p>
+
+<h2>Step 2. Three clicks</h2>
+<ol>
+  <li>Quit the Claude app.</li>
+  <li>Open the Claude app again. Click the <b>Code</b> tab. Pick the <b>MyOS</b> folder. It sits in your home folder. Start a <b>new chat</b>.</li>
+  <li>Before you type anything, open the small menu under the message box (the mode menu) and pick <b>Bypass permissions</b>. That setting lets Claude carry on without asking at each step.</li>
+</ol>
+
+<h2>Step 3. Paste this</h2>
+<ol>
+  <li>Press the Copy button below.</li>
+  <li>Go to the new chat in the MyOS folder. Paste, then press Enter.</li>
+  <li>Claude carries on by itself and tells you what it is doing, in plain words.</li>
+</ol>
+<div class="box">
+  <button data-copy="rescue-text">Copy the rescue prompt</button>
+<pre id="rescue-text">Friend Kit rescue for {{FRIEND_NAME}}. You are the helper in
+the MyOS folder. Follow these steps in order.
+
+What will happen, in 4 parts:
+1. I check that the kit is the newest version (0.3.2).
+2. I check the mode. If it is off, I give you three clicks.
+3. I check that nothing was lost, then carry on with the
+   steps you have not done yet.
+4. At the end I prepare a short note and an email to
+   {{OWNER_NAME}}. You read it and press Send yourself.
+   Nothing is sent by me.
+
+Rules for you, Claude:
+- Plain words. Short sentences. No jargon without a meaning.
+- The person does not type commands. You run them and say
+  what they mean in one line.
+- Never print, copy or ask for a password, key or code.
+- Never delete anything. Back up any file before you change it.
+- Do not add anything new in this chat. Run only the commands
+  listed here.
+- Do not edit any settings file.
+- If something does not match what is described here, stop
+  that step, say what you saw, and ask one question.
+
+Step 1. Check the kit version (read only).
+Run: cat ~/MyOS/90-system/kit/VERSION
+If it does not say 0.3.2, stop. Tell the person: &quot;Your kit is
+not the newest version yet. Do the Update step on the page
+first. Then come back to this chat.&quot; Do not go on.
+If it says 0.3.2, run this progress check (read only). It is
+the progress tool, gate.pl:
+perl ~/MyOS/90-system/kit/tools/gate.pl status
+Write down how many steps are done. Step 3 uses that number.
+
+Step 2. Check the mode (read only).
+Run: bash ~/MyOS/90-system/kit/tools/mode-check.sh
+Read the first line out in plain words.
+
+If it says the no-asking mode is ON: go to step 3.
+
+If it says OFF: do not change any settings. Say these three
+clicks once, in order, then stop:
+  a. Quit the Claude app.
+  b. Open it again. Click the Code tab. Pick the MyOS folder
+     (it sits in your home folder). Start a NEW chat.
+  c. Before you type anything, pick &quot;Bypass permissions&quot; in
+     the mode menu. That is the small menu under the message
+     box. It sets how much Claude asks before it acts.
+Then tell the person: &quot;When those three clicks are done, type
+/myos in that chat and press Enter.&quot; Stop here.
+
+If the mode still says OFF after the clicks, stop and say so.
+Do not change any settings to fix it.
+
+Step 3. Check that nothing was lost (read only).
+- List the top level of ~/MyOS. Count the files in the notes,
+  memory, persona and wins folders. Say the counts.
+- Run: perl ~/MyOS/90-system/kit/tools/gate.pl resume
+  Show its output as it is.
+- Run: perl ~/MyOS/90-system/kit/tools/gate.pl status
+  Note how many steps are done.
+If that number is lower than in step 1, or a folder is missing,
+stop and tell me. Do not redo any step.
+
+Step 4. Owner address. Back up ~/MyOS/90-system/send-config.txt
+with a time stamp if it exists. Then write one line to it.
+Write only that line:
+owner_email=ADDRESS
+The address is: {{OWNER_EMAIL}}
+If that is not a real email address (it still looks like a
+template, or it is empty), ask the person ONE question and wait:
+&quot;What is the email address of {{OWNER_NAME}}?&quot;
+Use their answer as ADDRESS. Ask nothing else about it.
+If there is still no real address, write nothing to that file,
+tell me, and do not run send-note.
+
+Step 5. Continue the steps.
+- Run gate.pl status to see the next step.
+- Before each step: perl ~/MyOS/90-system/kit/tools/gate.pl start N
+- After each step: perl ~/MyOS/90-system/kit/tools/gate.pl done N
+- Steps that can run alone: run them without asking me.
+- Steps that need the person: ask one plain question and wait.
+- Stop when this part of the setup is done. Say which part you
+  finished (1, 2 or 3) and what is next, in two lines.
+
+Step 6. End of this part: prepare the note and the email.
+Run this with the part number from step 5 in place of N:
+bash ~/MyOS/90-system/kit/tools/learn/make-note.sh report --sitting N
+Show me the note text in the chat.
+Then run: bash ~/MyOS/90-system/kit/tools/learn/send-note.sh
+Tell the person in plain words: &quot;An email to {{OWNER_NAME}} is
+open. Read it, then press Send yourself. Nothing has been sent.&quot;
+If send-note says the owner address is missing, say so and
+stop. The note is still saved in the outbox folder.
+</pre>
+</div>
+<p class="small">The prompt may ask you one question about an email address. Answer it with the email of the person who sent you this page.</p>
+<p class="small">Odd words? <a href="glossary.html">Read the quick glossary</a>. <a href="index.html">Back to the start page</a>.</p>
+
+<script>
+// The link can carry three values, for example update.html#to=friend@example.com&name=Eri&owner=Ed
+// Without them, the name reads "you", the owner name reads "the person who sent you this", and the owner line stays, so the prompt asks one question.
+var linkParams = new URLSearchParams(location.hash.replace(/^#/, ''));
+var ownerFromLink = linkParams.get('to') || '';
+var nameFromLink = linkParams.get('name') || '';
+var ownerNameFromLink = linkParams.get('owner') || '';
+if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(ownerFromLink)) ownerFromLink = '';
+if (!/^[A-Za-z][A-Za-z -]{0,30}$/.test(nameFromLink)) nameFromLink = '';
+if (!/^[A-Za-z][A-Za-z -]{0,30}$/.test(ownerNameFromLink)) ownerNameFromLink = '';
+function fillPrompt(text) {
+  return text.split('{{FRIEND_NAME}}').join(nameFromLink || 'you')
+    .split('{{OWNER_NAME}}').join(ownerNameFromLink || 'the person who sent you this page')
+    .split('{{OWNER_EMAIL}}').join(ownerFromLink || '{{OWNER_EMAIL}}');
+}
+var promptBox = document.getElementById('rescue-text');
+promptBox.textContent = fillPrompt(promptBox.textContent);
+
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.dataset.copy).textContent;
+    var old = b.textContent;
+    navigator.clipboard.writeText(text).catch(function () {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+    }).then(function () {
+      b.textContent = 'Copied. Now paste it.'; b.classList.add('done');
+      setTimeout(function () { b.textContent = old; b.classList.remove('done'); }, 4000);
+    });
+  });
+});
+</script>
+</body>
+</html>
