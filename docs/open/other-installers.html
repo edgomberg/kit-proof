@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Working with another installer on the same Mac - Friend Kit docs</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><nav aria-label="Pages"><a class="brand" href="index.html">Friend Kit docs</a><p class="ver">Version 0.3.2</p><ul><li><a href="index.html">Home</a></li><li><a href="start-here.html">Start here</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="readme.html">What it is</a></li><li><a href="step-classes.html">Step classes</a></li><li><a href="guard.html">The guard</a></li><li><a href="mode-check.html">Mode check</a></li><li><a href="check-in-notes.html">Check-in notes</a></li><li><a href="update.html">Update route</a></li><li><a href="other-installers.html" aria-current="page">Other installers</a></li><li><a href="modules.html">Modules</a></li><li><a href="voice.html">The AI voice</a></li><li><a href="prompt-strategy.html">Prompt strategy</a></li><li><a href="build-phases.html">Build and release</a></li><li><a href="build-in-open.html">Build in the open</a></li><li><a href="llms.txt">llms.txt (for agents)</a></li></ul></nav><main id="main"><p class="kicker">Documentation</p><h1>Working with another installer on the same Mac</h1>
+<p>For the person installing another system, and for the agent helping them.</p>
+<h2 id="what-the-kit-put-where">What the kit put where</h2>
+<div class="tw" tabindex="0"><table><thead><tr><th scope="col">Place</th><th scope="col">What it is</th><th scope="col">Shared?</th></tr></thead><tbody><tr><td><code>~/MyOS/</code></td><td>Your own folder: inbox, notes, projects, archive</td><td>Keep out. Never move or rename it.</td></tr><tr><td><code>~/MyOS/90-system/</code></td><td>Kit code, guard, step progress, safety log</td><td>Keep out. Do not edit.</td></tr><tr><td><code>~/.claude/settings.json</code></td><td>Claude Code settings</td><td>Shared. The kit only adds or removes its own entries.</td></tr><tr><td><code>~/.claude/rules/friend-kit.md</code></td><td>Rules the helper follows</td><td>Shared.</td></tr><tr><td><code>~/.claude/agents/</code></td><td>Five helper files, each marked <code>friend-kit: true</code></td><td>Shared folder. The kit skips files it did not write.</td></tr><tr><td><code>~/.claude/skills/&lt;name&gt;/</code></td><td>Kit skills, each with a <code>.friend-kit</code> marker</td><td>Shared folder. The kit skips folders without its marker.</td></tr><tr><td><code>~/Library/LaunchAgents/com.friendkit.*.plist</code></td><td>Schedules: morning briefing, evening close, weekly review</td><td>Keep out unless you change schedules.</td></tr></tbody></table></div>
+<h2 id="pause-switch">Pause switch</h2>
+<p>The guard blocks Claude from running install scripts. That is on purpose. If another installer must run, you pause the kit's guard. Do it in your own Terminal, never in a Claude chat.</p>
+<pre tabindex="0"><code>bash ~/MyOS/90-system/kit/tools/pause.sh status
+bash ~/MyOS/90-system/kit/tools/pause.sh on --plan
+bash ~/MyOS/90-system/kit/tools/pause.sh on
+bash ~/MyOS/90-system/kit/tools/pause.sh off
+</code></pre>
+<ul>
+<li><code>status</code> says ON, PAUSED or MISSING.</li>
+<li><code>--plan</code> shows what would change and writes nothing.</li>
+<li><code>on</code> moves only the kit's two hook entries out of <code>settings.json</code>. The saved copy is <code>settings-paused.json</code>.</li>
+<li>A dated backup of <code>settings.json</code> is made first. Nothing is deleted.</li>
+<li>Restart Claude Code after <code>on</code> and after <code>off</code>. An open session keeps its old hooks.</li>
+<li>Deny rules stay active while the guard is paused.</li>
+<li>After the other install, run <code>pause.sh off</code>, then <code>safety-check.sh</code>.</li>
+</ul>
+<h2 id="for-the-agent">For the agent</h2>
+<ul>
+<li>Do not edit <code>guard.pl</code>, <code>prompt-guard.pl</code>, <code>gate/</code>, <code>PROGRESS.md</code> or <code>CHECKLIST.md</code>.</li>
+<li>If a kit guard blocks your command, name the rule and the person's step. Do not work round it.</li>
+<li>Ask the person to run <code>pause.sh on</code> in their own Terminal, then check <code>status</code> shows PAUSED.</li>
+<li>Some skill names are common to both systems. Whichever installer runs second skips a folder it did not make. Never overwrite it.</li>
+</ul>
+<h2 id="uninstall">Uninstall</h2>
+<pre tabindex="0"><code>bash ~/MyOS/90-system/kit/uninstall.sh
+</code></pre>
+<p>It removes the kit's schedules and moves the kit skills, folder and hooks to <code>~/MyOS/archive</code>. It does not delete your files.</p>
+<footer class="pn"><a href="update.html">&larr; Update route</a><a href="modules.html">Modules &rarr;</a></footer></main></div></body></html>
