@@ -22,6 +22,28 @@ Every install should teach the kit something.
 4. Each stall ends as one of: a kit change, a logged issue with a read-only check that can fail, or accepted with a reason.
 5. Day 3 and day 7: one plain question, "Did you use it since we last spoke?" The answer is data, never a test.
 
+## How a release ships
+
+Each version follows nine stages. No stage can be skipped. Each is done when its check passes.
+
+1. **Spec:** Version name is unique; changes are written down.
+2. **Tests that fail first:** New test proves old code is broken. Test is run on the old code and fails; then the code is fixed.
+3. **Full suite:** All tests pass. `bash kit/tests/run-all.sh` exits RESULT: PASS. `bash send/test-rescue.sh` exits PASS.
+4. **Staged build:** Version is built into `dist/<version>/`. Checksums are recorded.
+5. **Unstubbed rehearsal:** Upgrade path works from both an older version and the previous shipped version. The guard self-test must NOT be stubbed. It runs the real guard check.
+6. **Independent review:** An agent other than the builder reviews the build and gives VERDICT: ship or VERDICT: do-not-ship with reasons.
+7. **Publish:** Verdict is ship, owner approves, version is published.
+8. **Live check:** Downloaded files match their checksums. Fresh install into a scratch home works.
+9. **Record:** `UNIFIED-PLAN.md` and release notes are updated.
+
+## Misses we learned from
+
+- Tests that stub the self-test: the real check must run in every stage.
+- Reused version names: every name must be unique; check the live releases first.
+- Tests that wrote into real folders: tests use temporary homes only.
+- Assuming Claude could download: guard rules may block old download routes in new versions.
+- Running the self-test in the real home: the check runs in a clean temporary home in the installer, safety check and ready check.
+
 ## Release 0.3.2 in short
 - A guard block never stalls a sitting.
 - Name-only secrets (`passwords.csv`, `.pem`, `.env`, key files) are blocked.
