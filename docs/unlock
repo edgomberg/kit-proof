@@ -9,7 +9,10 @@ if [ ! -f "$f" ]; then echo "No Claude settings file found at ~/.claude/settings
 b="$f.bak-unlock-$(date +%Y%m%d-%H%M%S)"
 cp -p "$f" "$b" || { echo "STOPPED: could not make a backup. Nothing was changed."; exit 1; }
 /usr/bin/perl -MJSON::PP -e '
-  my ($f) = @ARGV; local $/; open my $h, "<", $f or die "cannot read\n"; my $t = <$h>; close $h;
+  use Cwd "realpath";
+  my ($f) = @ARGV; my $real_f = realpath($f) or die "cannot resolve path\n";
+  local $/; open my $h, "<", $real_f or die "cannot read\n"; my $t = <$h>; close $h;
+  my @stat = stat($real_f); my $orig_mode = $stat[2] & 07777;
   my $j = JSON::PP->new->utf8->pretty->canonical;
   my $c = eval { $j->decode($t) }; die "not valid JSON\n" unless ref $c eq "HASH";
   $c->{permissions} = {} unless ref $c->{permissions} eq "HASH";
@@ -19,8 +22,9 @@ cp -p "$f" "$b" || { echo "STOPPED: could not make a backup. Nothing was changed
   $p->{defaultMode} = "bypassPermissions";
   my $out = $j->encode($c);
   my $chk = eval { $j->decode($out) }; die "check failed\n" unless ref $chk eq "HASH" && !exists $chk->{permissions}{disableBypassPermissionsMode};
-  open my $o, ">", "$f.tmp-unlock" or die "cannot write\n"; print $o $out; close $o or die "cannot write\n";
-  rename "$f.tmp-unlock", $f or die "cannot replace\n";
+  open my $o, ">", "$real_f.tmp-unlock" or die "cannot write\n"; print $o $out; close $o or die "cannot write\n";
+  chmod($orig_mode, "$real_f.tmp-unlock") or die "cannot set mode\n";
+  rename "$real_f.tmp-unlock", $real_f or die "cannot replace\n";
   print $had ? "FOUND the lock line and removed it.\n" : "The lock line was not there. Mode set to no asking anyway.\n";
 ' "$f" || { cp -p "$b" "$f" 2>/dev/null; echo "STOPPED: could not update the settings file. Your old file is back in place. Send this line to Ed."; exit 1; }
 for g in "$HOME/MyOS/.claude/settings.json" "$HOME/MyOS/.claude/settings.local.json" "/Library/Application Support/ClaudeCode/managed-settings.json"; do
