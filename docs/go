@@ -2,9 +2,9 @@
 # Friend Kit start script. It downloads one pinned installer, checks its
 # fingerprint, and runs it. Usage: bash <(curl -fsSL https://edgomberg.github.io/kit-proof/go) [--plan|--yes]
 set -eu
-V="v0.3.0"
+V="v0.3.1"
 URL="https://github.com/edgomberg/kit-proof/releases/download/$V/install.sh"
-SUM="603d949e7eb8a694354de5ed2a5cdce1e278efdfa48a988e1c2fb3176cdacd59"
+SUM="369194a24b4fee02201e455de9fee3a9d9ffab79faff590770466f6ddc4d0ace"
 d="$(mktemp -d "${TMPDIR:-/tmp}/friend-kit.XXXXXX")" || { echo "Could not make a temporary folder."; exit 1; }
 trap 'rm -rf "$d"' EXIT
 f="$d/install.sh"
