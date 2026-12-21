@@ -36,6 +36,10 @@ A block must not stop a sitting. When a block happens:
 
 Rules that never bend: the guard is not loosened to make a step pass, and a message is never sent for you.
 
+## The installer self-test
+
+Before the installer runs, it checks that the guard works. The check runs in a clean temporary home folder, so files on your Mac cannot change the result. If the check fails, it prints the lines that did not pass (copy these lines too) plus your Mac version and Perl version. The same check also runs in the safety check (`safety-check.sh`) and the ready check. Why: a file on the person's Mac could change the result, so we run it in an empty folder each time.
+
 ## Check it
 
 ```
