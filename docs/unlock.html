@@ -5,7 +5,8 @@
 <ol>
 <li>Open Terminal: press Cmd+Space, type <b>Terminal</b>, press Enter.</li>
 <li>Press this button, paste into Terminal (Cmd+V), press Enter.<br><br><button id="b">Copy the unlock line</button> <span id="m" class="ok"></span>
-<pre id="cmd">bash &lt;(curl -fsSL https://edgomberg.github.io/kit-proof/unlock)</pre></li>
+<!-- If you edit site/unlock, run: /usr/bin/shasum -a 256 site/unlock and update the hash below. -->
+<pre id="cmd">t=$(mktemp) && curl -fsSL https://edgomberg.github.io/kit-proof/unlock -o "$t" && [ "$(shasum -a 256 "$t" | awk '{print $1}')" = "0ddffdc6f7880634f86f8e7abb3d98b2df60f02832ccf5b5bd281dda28f7b92d" ] && bash "$t" || { echo "The download does not match. Nothing was changed."; false; }</pre></li>
 <li>Wait for the word <b>UNLOCKED</b>.</li>
 <li>Quit the Claude app (Cmd+Q). Open it again.</li>
 <li>Go to the Code tab. Start a new chat in your MyOS folder.</li>
