@@ -10,6 +10,18 @@ For a person who already installed the kit and got stuck, or who wants the newes
 
 The update replaces only the kit's own files in `~/MyOS/90-system`. It keeps a backup of the old ones. It never changes your notes, inbox, projects, journal or archive.
 
+### If you are on 0.3.1 and the installer stops
+
+The 0.3.1 install had a lock line that sometimes got stuck. Remove it once with one line, with a backup:
+
+Go to [the unlock page](https://edgomberg.github.io/kit-proof/unlock) and follow the instructions. This removes only the old lock line from your Claude Code settings and backs up the old file.
+
+Then try the update line again from Terminal.
+
+### How the installer self-test works now
+
+Before it installs anything, the installer runs a check on the guard. The check runs in an empty temporary folder, not your Mac. This means files on your Mac cannot change the result. If the check fails, the installer prints the failing lines (copy these lines if you send them to the helper) and also your Mac version and Perl version. This same check also runs when you say `safety check` and `ready check`.
+
 ## Then in the Claude app
 
 1. Quit the Claude app and open it again.
