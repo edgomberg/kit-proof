@@ -16,11 +16,27 @@
   button.done { background: #1a7f37; }
   ol li { margin-bottom: 8px; }
   .small { color: #555; font-size: 15px; }
+  .explain li { margin-bottom: 6px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; margin: 20px auto; padding: 0 16px; }
+    h1 { font-size: 26px; }
+    button { width: 100%; padding: 14px 16px; }
+  }
 </style>
 </head>
 <body>
 <h1>Hi. Your AI helper is about to move in.</h1>
 <p class="sub">Friend Kit + AI Operating System. Three short sittings. Your helper works without stopping to ask. A safety guard still blocks sending, paying, deleting and reading passwords. One Mac switch is needed: Accessibility. The setup guide shows you where.</p>
+
+<h2>In plain words</h2>
+<ol class="explain">
+  <li>This sets up an AI helper on your own Mac.</li>
+  <li>The helper does the setup steps for you, in three short sittings.</li>
+  <li>Your files stay on your Mac. Nothing is sent to anyone by the helper.</li>
+  <li>A safety guard stops it from sending, paying, deleting or reading passwords.</li>
+  <li>Stuck? Take a screenshot and send it to the person who gave you this.</li>
+</ol>
+<p>Odd words? <a href="glossary.html">Read the quick glossary</a>.</p>
 
 <h2>Way 1: the Claude app (no black window needed)</h2>
 <ol>
@@ -48,21 +64,40 @@
   <li>Sign in when it asks. Then type: <code>/myos</code></li>
 </ol>
 
+<h2>Already installed? Update here</h2>
+<div class="box">
+  <p>Set up Friend Kit before, and it stopped after a few steps? This updates it in place. Your files and finished steps stay where they are.</p>
+  <button data-copy-update>Copy the update prompt</button>
+  <p class="small">To open a new chat: open the Claude app, click <b>Code</b>, pick the <b>MyOS</b> folder, and start a new chat. Paste the text there. <a href="update.html">Read what it does first</a>.</p>
+</div>
+
 <h2>Stuck?</h2>
 <p>Take a screenshot and send it to the person who gave you this. Nothing on your Mac changes until you say yes. The preview leaves nothing behind.</p>
-<p class="small">Friend Kit 0.3.0. Before it runs, the start file is checked against a secret code that proves it is the real one. The installer is checked the same way.</p>
+<p class="small">Friend Kit 0.3.2. Before it runs, the start file is checked against a secret code that proves it is the real one. The installer is checked the same way.</p>
 
 <script>
 fetch('prompt.txt').then(r => r.text()).then(t => { document.getElementById('prompt').textContent = t; });
-document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  const text = document.getElementById(b.dataset.copy).textContent;
-  try { await navigator.clipboard.writeText(text); } catch (e) {
-    const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy));
-    const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy');
-  }
-  const old = b.textContent; b.textContent = 'Copied. Now paste it.'; b.classList.add('done');
-  setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 4000);
+function copyText(text, b) {
+  const old = b.textContent;
+  return navigator.clipboard.writeText(text).catch(() => {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }).then(() => {
+    b.textContent = 'Copied. Now paste it.'; b.classList.add('done');
+    setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 4000);
+  });
+}
+document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
+  copyText(document.getElementById(b.dataset.copy).textContent, b);
 }));
+document.querySelector('button[data-copy-update]').addEventListener('click', function () {
+  const b = this;
+  fetch('update.html').then(r => r.text()).then(html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const text = doc.getElementById('rescue-text').textContent.split('{{FRIEND_NAME}}').join('you');
+    return copyText(text, b);
+  }).catch(() => { b.textContent = 'Open the update page and copy from there.'; });
+});
 </script>
 </body>
 </html>
