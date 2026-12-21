@@ -35,4 +35,4 @@ Version 0.3.2. A kit that sets up a personal AI helper on a Mac. It is made for 
 
 ## Read next
 
-START-HERE.md, GLOSSARY.md, STEP-CLASSES.md, GUARD.md, UPDATE.md, OTHER-INSTALLERS.md, MODULES.md, VOICE.md, BUILD-PHASES.md, PROMPT-STRATEGY.md. Agents: see `llms.txt`.
+START-HERE.md, GLOSSARY.md, STEP-CLASSES.md, GUARD.md, UPDATE.md, WHAT-FRIENDS-HIT.md, OTHER-INSTALLERS.md, MODULES.md, VOICE.md, BUILD-PHASES.md, PROMPT-STRATEGY.md. Agents: see `llms.txt`.
