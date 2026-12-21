@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mode check - Friend Kit docs</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><nav aria-label="Pages"><a class="brand" href="index.html">Friend Kit docs</a><p class="ver">Version 0.3.2</p><ul><li><a href="index.html">Home</a></li><li><a href="start-here.html">Start here</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="readme.html">What it is</a></li><li><a href="step-classes.html">Step classes</a></li><li><a href="guard.html">The guard</a></li><li><a href="mode-check.html" aria-current="page">Mode check</a></li><li><a href="check-in-notes.html">Check-in notes</a></li><li><a href="update.html">Update route</a></li><li><a href="other-installers.html">Other installers</a></li><li><a href="modules.html">Modules</a></li><li><a href="voice.html">The AI voice</a></li><li><a href="prompt-strategy.html">Prompt strategy</a></li><li><a href="build-phases.html">Build and release</a></li><li><a href="build-in-open.html">Build in the open</a></li><li><a href="llms.txt">llms.txt (for agents)</a></li></ul></nav><main id="main"><p class="kicker">Documentation</p><h1>Mode check</h1>
+<p>No-asking mode lets Claude carry on without a "may I?" box at every small step. The guard still blocks the risky things. The mode check says if it is on, and if not, why.</p>
+<pre tabindex="0"><code>bash ~/MyOS/90-system/kit/tools/mode-check.sh
+</code></pre>
+<p>It only reads. It writes nothing and changes no setting. It prints two lines.</p>
+<ol>
+<li>A result line: "No asking mode is ON" or "No asking mode is OFF", with the reason.</li>
+<li>A Next line: the one thing to do.</li>
+</ol>
+<p>Exit code 0 means on. Exit code 1 means off.</p>
+<h2 id="reasons-it-can-be-off">Reasons it can be off</h2>
+<ul>
+<li>Claude has not reported its mode yet. Send any message, then say "ready check".</li>
+<li>Claude is in another mode now. Press Shift+Tab until it says no asking (bypass permissions).</li>
+<li>A settings file blocks the mode. Your helper removes that one line.</li>
+<li>The Mac's managed settings set another mode. Your helper changes that file, not you.</li>
+</ul>
+<p>The helper never edits a settings file by hand for you without showing it first.</p>
+<footer class="pn"><a href="guard.html">&larr; The guard</a><a href="check-in-notes.html">Check-in notes &rarr;</a></footer></main></div></body></html>
