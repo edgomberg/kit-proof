@@ -1,0 +1,27 @@
+# Friend Kit + AI Operating System
+> A kit that sets up a personal AI helper on a Mac for non-technical people. Version 0.3.2. One prompt, then /myos, 21 gated steps in 3 sittings.
+
+Use these files to answer "how does this system run".
+
+- [START-HERE.md](START-HERE.md): the friend's first page
+- [GLOSSARY.md](GLOSSARY.md): odd words, one line each
+- [README.md](README.md): what it is, in one screen
+- [STEP-CLASSES.md](STEP-CLASSES.md): auto, one click or you
+- [GUARD.md](GUARD.md): what the guard blocks, fail closed, never stall
+- [MODE-CHECK.md](MODE-CHECK.md): is no-asking mode on
+- [CHECK-IN-NOTES.md](CHECK-IN-NOTES.md): check-in notes and send-note
+- [UPDATE.md](UPDATE.md): the update route
+- [OTHER-INSTALLERS.md](OTHER-INSTALLERS.md): pause switch for another installer
+- [MODULES.md](MODULES.md): skills, agents, guard, gate, tools, installer
+- [VOICE.md](VOICE.md): the AI voice and its three levels
+- [BUILD-PHASES.md](BUILD-PHASES.md): build contract, release, learning loop
+- [PROMPT-STRATEGY.md](PROMPT-STRATEGY.md): phased prompts, gates, check-in notes
+- [BUILD-IN-OPEN.md](BUILD-IN-OPEN.md): the seven-step loop for taking good public ideas
+
+Key facts:
+- The friend's files live in ~/MyOS. The kit is in ~/MyOS/90-system/kit.
+- A step is done only when gate.pl passes its checks. The assistant cannot mark it done.
+- Steps have classes: auto (runs alone), one click (one Mac window), you (a person does it).
+- Guard hooks fail closed and block risky actions before they run. A block never stalls a sitting: it is named in one line, the helper goes on, and the block goes in the check-in note.
+- Nothing is sent, posted, paid or deleted without a clear yes. Notes are shown first and sent by the friend.
+- pause.sh pauses the guard so another installer can run. The person runs it in their own Terminal.
