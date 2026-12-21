@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step classes: auto, one click, you - Friend Kit docs</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><nav aria-label="Pages"><a class="brand" href="index.html">Friend Kit docs</a><p class="ver">Version 0.3.2</p><ul><li><a href="index.html">Home</a></li><li><a href="start-here.html">Start here</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="readme.html">What it is</a></li><li><a href="step-classes.html" aria-current="page">Step classes</a></li><li><a href="guard.html">The guard</a></li><li><a href="mode-check.html">Mode check</a></li><li><a href="check-in-notes.html">Check-in notes</a></li><li><a href="update.html">Update route</a></li><li><a href="other-installers.html">Other installers</a></li><li><a href="modules.html">Modules</a></li><li><a href="voice.html">The AI voice</a></li><li><a href="prompt-strategy.html">Prompt strategy</a></li><li><a href="build-phases.html">Build and release</a></li><li><a href="build-in-open.html">Build in the open</a></li><li><a href="llms.txt">llms.txt (for agents)</a></li></ul></nav><main id="main"><p class="kicker">Documentation</p><h1>Step classes: auto, one click, you</h1>
+<p>Every step has one class. It says who does the work. <code>gate.pl list</code> shows it next to each step.</p>
+<div class="tw" tabindex="0"><table><thead><tr><th scope="col">Class</th><th scope="col">Who does it</th><th scope="col">What it looks like</th><th scope="col">Steps</th></tr></thead><tbody><tr><td>auto</td><td>The helper, alone</td><td>It runs the checks and moves on. No pop-up.</td><td>8, 13, 16</td></tr><tr><td>one click</td><td>The helper, plus one Mac window</td><td>A window asks you to confirm. You click it.</td><td>0, 1, 2, 5, 10, 14, 15, 17, 18, 20</td></tr><tr><td>you</td><td>You</td><td>You type an answer, sign in, or flip a switch.</td><td>3, 4, 6, 7, 9, 11, 12, 19</td></tr></tbody></table></div>
+<h2 id="how-the-helper-uses-them">How the helper uses them</h2>
+<ul>
+<li>In no-asking mode, the helper runs an auto step and goes straight on. It stops at the first step that is not auto.</li>
+<li>Several one-click steps in one sitting are listed together first. Then you click each window in turn.</li>
+<li>The helper never answers a window for you. It never tells you which button to press.</li>
+<li>The status line counts only what is left for you: "you still need to do: N things". Auto steps are not counted.</li>
+</ul>
+<h2 id="why">Why</h2>
+<p>A person who sees "18 things to do" gives up. A person who sees "3 things for you, the rest I do" goes on. The classes keep the list honest.</p>
+<h2 id="check-it">Check it</h2>
+<pre tabindex="0"><code>perl ~/MyOS/90-system/kit/tools/gate.pl list
+perl ~/MyOS/90-system/kit/tools/gate.pl status
+</code></pre>
+<footer class="pn"><a href="readme.html">&larr; What it is</a><a href="guard.html">The guard &rarr;</a></footer></main></div></body></html>
