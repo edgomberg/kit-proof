@@ -2,6 +2,8 @@
 # Friend Kit start script. It downloads one pinned installer, checks its
 # fingerprint, and runs it. Usage: bash <(curl -fsSL https://edgomberg.github.io/kit-proof/go) [--plan|--yes]
 set -eu
+# A temp folder name that ends in "/" (the Mac default) made one guard check fail. Trim it.
+TMPDIR="${TMPDIR:-/tmp}"; TMPDIR="${TMPDIR%/}"; export TMPDIR
 V="v0.3.1-fix1"
 URL="https://github.com/edgomberg/kit-proof/releases/download/$V/install.sh"
 SUM="ca7cfa5ee971fc50202a4512ab4fc3df9f65be5f1d0eecde9185fe91f0a851c5"
