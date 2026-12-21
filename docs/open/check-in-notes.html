@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check-in notes and send-note - Friend Kit docs</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><nav aria-label="Pages"><a class="brand" href="index.html">Friend Kit docs</a><p class="ver">Version 0.3.2</p><ul><li><a href="index.html">Home</a></li><li><a href="start-here.html">Start here</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="readme.html">What it is</a></li><li><a href="step-classes.html">Step classes</a></li><li><a href="guard.html">The guard</a></li><li><a href="mode-check.html">Mode check</a></li><li><a href="check-in-notes.html" aria-current="page">Check-in notes</a></li><li><a href="update.html">Update route</a></li><li><a href="other-installers.html">Other installers</a></li><li><a href="modules.html">Modules</a></li><li><a href="voice.html">The AI voice</a></li><li><a href="prompt-strategy.html">Prompt strategy</a></li><li><a href="build-phases.html">Build and release</a></li><li><a href="build-in-open.html">Build in the open</a></li><li><a href="llms.txt">llms.txt (for agents)</a></li></ul></nav><main id="main"><p class="kicker">Documentation</p><h1>Check-in notes and send-note</h1>
+<p>A check-in note is a short note about how a sitting went. It helps the person who gave you the kit.</p>
+<h2 id="the-flow">The flow</h2>
+<ol>
+<li>At the end of step 6, 13 and 20, and on "I'm stuck", the helper offers to build a note.</li>
+<li><code>make-note.sh</code> builds it. A privacy guard checks it first.</li>
+<li>The helper shows you the whole note. Nothing is hidden.</li>
+<li>If you say yes, <code>send-note.sh</code> prepares an unsent email, or copies the note.</li>
+<li>You press Send yourself.</li>
+</ol>
+<pre tabindex="0"><code>bash ~/MyOS/90-system/kit/tools/learn/make-note.sh report --sitting 1
+bash ~/MyOS/90-system/kit/tools/learn/send-note.sh
+</code></pre>
+<h2 id="what-send-note-does">What send-note does</h2>
+<ul>
+<li>It writes a draft file marked unsent, with private permissions.</li>
+<li>It opens a new mail window with the note filled in. If the note is too long for a window, it copies it instead.</li>
+<li>It never sends. The kit has no way to send mail.</li>
+<li>It refuses an empty note.</li>
+<li>The address of the person who gave you the kit is set once in <code>~/MyOS/90-system/send-config.txt</code>, one line: <code>owner_email=</code> and the address.</li>
+</ul>
+<h2 id="what-a-note-may-hold">What a note may hold</h2>
+<p>Version, macOS major version, chip, step id, status, minutes, stall codes and cleaned error text. The privacy guard refuses the whole note if it finds an email, phone number, address, key, host name or personal name.</p>
+<footer class="pn"><a href="mode-check.html">&larr; Mode check</a><a href="update.html">Update route &rarr;</a></footer></main></div></body></html>
